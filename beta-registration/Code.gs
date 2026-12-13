@@ -18,7 +18,8 @@ const WINDOWS_URL = 'https://drive.google.com/drive/folders/1MnUg39fK8Tr-SJt88F5
 const PLAY_URL = '';            // https://play.google.com/apps/testing/com.shinnexstudio.blitz once the closed test is live
 const GROUP_URL = '';           // Google Group the Play closed test uses, if any (testers join it before opening PLAY_URL)
 const FROM_NAME = 'ShinneXStudio';
-const NOTIFY_OWNER = true;      // email yourself on every new registration and when the beta fills up
+const NOTIFY_OWNER = true;      // email OWNER_EMAIL on every registration (all details) and when a platform fills up
+const OWNER_EMAIL = 'shinnexstudio@gmail.com';
 const BETA_PAGE = 'https://emiyashirou19871016.github.io/Blitz/beta.html';
 const KEY_LIMIT = 100;          // beta keys per platform: 100 for Android and 100 for Windows
 const MAX_DEVICES = 3;          // beta keys per tester
@@ -65,7 +66,7 @@ function register(d, email) {
   const r = known ? known.row : sh.getLastRow();
   if (full) {
     sendFullEmail(name, email);
-    notifyOwner('BlitZ beta is full: ' + name + ' is on the waitlist', name + ' (' + email + ') registered for ' + wanted(d).join(' and ') + ', but those beta keys are all given out (' + KEY_LIMIT + ' each). They got the "beta is full, please wait for the official release" email.\n' + counts());
+    notifyOwner('BlitZ beta is full: ' + name + ' is on the waitlist', name + ' registered for ' + wanted(d).join(' and ') + ', but those beta keys are all given out (' + KEY_LIMIT + ' each). They got the "beta is full, please wait for the official release" email and are on the waitlist.\n\n' + details(d, email) + '\n\n' + counts());
     return { ok: true, state: 'full' };
   }
   const issued = [];
@@ -74,8 +75,8 @@ function register(d, email) {
   if (code && plat) { const k = issueKey(email, name, code, plat); if (k.key) issued.push(k); else if (k.state === 'full') keyFull = true; }
   sendTesterEmail(name, email, issued, open);
   sh.getRange(r, COL_SENT).setValue(new Date());
-  notifyOwner('New BlitZ beta tester: ' + name, name + ' (' + email + ')\nPhone: ' + clean(d.phone) + '\nTesting on: ' + clean(d.devices) + '\nCountry: ' + clean(d.country) +
-    '\nDownload links sent automatically.' + (issued.length ? ' ' + plat + ' beta key sent for ' + code + '.' : '') + (keyFull ? ' No key: ' + plat + ' is full.' : '') + '\n' + counts() + '\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  notifyOwner('New BlitZ beta tester: ' + name, details(d, email) +
+    '\n\nDownload links sent automatically.' + (issued.length ? ' ' + plat + ' beta key sent for ' + code + '.' : '') + (keyFull ? ' No key: ' + plat + ' is full.' : '') + '\n' + counts() + '\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
   return { ok: true, state: 'sent', key: issued.length > 0 };
 }
 
@@ -126,7 +127,13 @@ function findTester(email) {
   return null;
 }
 
-function notifyOwner(subject, body) { if (NOTIFY_OWNER) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body); }
+function notifyOwner(subject, body) { if (NOTIFY_OWNER) MailApp.sendEmail(OWNER_EMAIL || Session.getEffectiveUser().getEmail(), subject, body); }
+
+function details(d, email) {
+  return 'Name: ' + clean(d.name) + '\nEmail: ' + email + '\nPhone model: ' + clean(d.phone) + '\nTesting on: ' + clean(d.devices) + '\nCountry: ' + clean(d.country) +
+    '\nShip, company or team: ' + (clean(d.team) || '-') + '\nDevice code: ' + (normCode(d.deviceCode) ? normCode(d.deviceCode) + ' (' + (platformOf(d.platform) || '?') + ')' : '-') +
+    '\n18 or older: yes\nAgreed to beta terms: yes\nPrivacy consent: yes\nUpdates after beta: ' + (d.updates === 'yes' ? 'yes' : 'no') + '\nRegistered: ' + new Date().toString();
+}
 
 function doGet() { return out({ ok: true, service: 'BlitZ beta registration', androidFull: keysIssued('Android') >= KEY_LIMIT, windowsFull: keysIssued('Windows') >= KEY_LIMIT }); }
 

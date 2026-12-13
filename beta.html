@@ -455,9 +455,9 @@ rf.addEventListener('submit', async e => {
       : 'Thanks. Your download links are on their way to '+data.email+(data.deviceCode ? ', with your beta key' : '')+'. Check Spam or Promotions if you don\'t see them in a few minutes.';
     rt.hidden = true; rc.hidden = true;
   } else {
-    document.querySelector('#regDone h3').textContent = 'Registration isn\'t open yet';
-    msg.textContent = 'Online registration is being set up. Copy your details and send them to ShinneXStudio, and you\'ll get the download links by email.';
-    rt.hidden = false; rc.hidden = false;
+    document.querySelector('#regDone h3').textContent = 'Registration opens soon';
+    msg.textContent = 'Registration isn\'t open yet. Please come back to this page in a little while and register here.';
+    rt.hidden = true; rc.hidden = true;
   }
   rf.hidden = true; document.getElementById('regDone').hidden = false;
   document.getElementById('regDone').scrollIntoView({ block: 'start' });
