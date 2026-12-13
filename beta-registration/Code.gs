@@ -14,7 +14,8 @@
  */
 
 // ---- Edit these ----
-const WINDOWS_URL = 'https://drive.google.com/drive/folders/1MnUg39fK8Tr-SJt88F5vcPzsohbap8Av'; // Drive link to BlitZ-Setup-3.4.0-beta.exe ("Anyone with the link")
+const WINDOWS_URL = 'https://github.com/emiyashirou19871016/Blitz/raw/main/downloads/BlitZ-Setup-3.4.0-beta.exe';
+const ANDROID_APK_URL = 'https://github.com/emiyashirou19871016/Blitz/raw/main/downloads/BlitZ-3.4.0-beta.apk'; // for phones not using the Play test (needs a beta key)
 const PLAY_URL = '';            // https://play.google.com/apps/testing/com.shinnexstudio.blitz once the closed test is live
 const GROUP_URL = '';           // Google Group the Play closed test uses, if any (testers join it before opening PLAY_URL)
 const FROM_NAME = 'ShinneXStudio';
@@ -168,7 +169,7 @@ function sendTesterEmail(name, email, keys, open) {
     '<p>Hi ' + name + ',</p><p>Welcome to the BlitZ beta. Here are your download links.</p>' +
     (open.indexOf('Windows') >= 0 ? '<p><b>Windows</b><br>Download BlitZ-Setup-3.4.0-beta.exe and run it. If Windows shows "Windows protected your PC", click More info, then Run anyway. It installs for you only, with Start menu and desktop shortcuts. Allow BlitZ through the firewall when asked.</p>' +
     btn(WINDOWS_URL, 'Download the Windows installer') : '<p><b>Windows</b><br>The Windows beta is full. Please wait for the official release.</p>') +
-    (open.indexOf('Android') >= 0 ? play : '<p><b>Android</b><br>The Android beta is full. Please wait for the official release.</p>') +
+    (open.indexOf('Android') >= 0 ? play + '<p><b>Android without Google Play</b><br>You can also install the beta .apk directly. A phone that doesn\'t install BlitZ from Google Play needs a beta key.</p>' + btn(ANDROID_APK_URL, 'Download the Android .apk') : '<p><b>Android</b><br>The Android beta is full. Please wait for the official release.</p>') +
     (keys && keys.length ? '<p><b>Your beta key</b></p>' + keysHtml(keys)
       : '<p><b>Beta key</b><br>Phones that install BlitZ from Google Play don\'t need a key. If BlitZ shows a locked screen (on Windows, or on a phone not installed by Play), copy the device code it shows and get your key here, with this email address:</p>' + btn(BETA_PAGE + '#key', 'Get your beta key')) +
     '<p style="background:#fff7d6;border-left:4px solid #ffcc1f;padding:10px 12px">These links and keys are for you only. A key works on one device, and copies shared with anyone else stay locked.</p>' +
