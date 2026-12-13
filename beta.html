@@ -203,13 +203,13 @@ footer a{color:#fff}
     <path class="spark" d="M960 176 l12 22 M820 196 l-10 -22 M1080 118 l-6 -18"/>
   </svg>
   <div class="wrap">
-    <p class="kick">BlitZ 3.3 beta · by ShinneXStudio</p>
+    <p class="kick">BlitZ 3.4 beta · by ShinneXStudio</p>
     <h1>Test <span class="word">Blit<svg role="img" aria-label="Z"><use href="#z"/></svg></span> first<small>Help shape BlitZ before it launches.</small></h1>
     <p class="lock" id="lockNote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5c.8 0 1.5.7 1.5 1.5v8c0 .8-.7 1.5-1.5 1.5h-13c-.8 0-1.5-.7-1.5-1.5v-8c0-.8.7-1.5 1.5-1.5zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z" fill="currentColor"/></svg>Register below. Once you're approved, we'll email you the download links.</p>
     <div class="gets">
       <div class="get">
         <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.2l7.5-1v7.3H3zm8.5-1.2L21 2.7v8.8h-9.5zM3 12.5h7.5v7.3L3 18.8zm8.5 0H21v8.8l-9.5-1.3z"/></svg><div><h3>Windows beta</h3><div class="ver" id="winVer">BlitZ-Windows.zip · 68 MB · Windows 10 or 11, 64-bit</div></div></div>
-        <p class="m">Register, and the download link arrives by email. Unzip it and run BlitZ.exe. There's nothing to install.</p>
+        <p class="m">Register, and the installer link arrives by email once you're approved. It installs in a minute with Start menu and desktop shortcuts, no admin rights needed.</p>
         <a class="btn y" id="dlWin" href="#"><svg><use href="#dl"/></svg>Download Windows beta</a>
       </div>
       <div class="get">
@@ -284,7 +284,7 @@ footer a{color:#fff}
     <div class="cols">
       <div class="col"><b class="n">1</b><h3>Get registered</h3><ol><li>Fill in the <strong>registration form</strong> above with the <strong>Google account email</strong> you use on your phone.</li><li>List the devices you'll test on, for example <strong>an Android phone and the office PC</strong>.</li><li>Wait for the approval email with your <strong>download links</strong>.</li></ol></div>
       <div class="col"><b class="n">2</b><h3>Android</h3><ol><li>On your phone, open the <strong>Google Play test link</strong> from your email, signed in with the registered account.</li><li>Tap <strong>Become a tester</strong>, then the link to Google Play.</li><li>Install BlitZ. Updates arrive from Play like any app.</li></ol></div>
-      <div class="col"><b class="n">3</b><h3>Windows</h3><ol><li>Open the <strong>Windows download link</strong> from your email and unzip the file.</li><li>Run <strong>BlitZ.exe</strong>. If SmartScreen appears, click More info, then Run anyway.</li><li>Allow BlitZ through the firewall so phones can reach it.</li></ol></div>
+      <div class="col"><b class="n">3</b><h3>Windows</h3><ol><li>Open the <strong>Windows download link</strong> from your email and run <strong>BlitZ-Setup-3.4.0-beta.exe</strong>.</li><li>If Windows shows "Windows protected your PC", click More info, then Run anyway.</li><li>Allow BlitZ through the firewall so phones can reach it.</li></ol></div>
     </div>
   </div>
 </section>
@@ -358,7 +358,7 @@ What I expected: </div>
 /* ---- Edit these before sharing with testers ---- */
 const CONFIG = {
   registerEndpoint: "", /* Google Apps Script web app URL (see beta-registration/SETUP.md). It saves each tester to a Google Sheet and emails them the download links. */
-  windowsBetaInfo: "BlitZ-Windows.zip · 68 MB · Windows 10 or 11, 64-bit",
+  windowsBetaInfo: "BlitZ-Setup-3.4.0-beta.exe · 71 MB · Windows 10 or 11, 64-bit",
   contactEmail: "",  /* where testers send bugs. Empty = "coming soon" */
   mainSiteUrl: "index.html"
 };
@@ -467,7 +467,7 @@ const faqs = [
   ['Why does my BlitZ show "beta, unauthorised sharing prohibited"?','That device isn\'t on the tester register yet, or the app wasn\'t installed from Google Play. Register on this page, then install from the Google Play link.'],
   ['Do I pay for anything?','No. The beta is free.'],
   ['I registered but didn\'t get the links.','The links come after your registration is approved, which can take a little while. Look in Spam or Promotions too. If nothing arrives within a day, contact ShinneXStudio.'],
-  ['How do I update?','On Android, Google Play updates BlitZ like any other app. On Windows, you\'ll get an email with each new build. Download it and replace the old BlitZ.exe.'],
+  ['How do I update?','On Android, Google Play updates BlitZ like any other app. On Windows, you\'ll get an email with each new installer. Run it and it updates BlitZ in place.'],
   ['Does it still work offline?','Yes. BlitZ never needs the internet to send files. Google Play only needs a connection to install or update the app.'],
   ['Will my files be shared with anyone?','No. Files go straight between your own devices. BlitZ has no accounts, no ads and no analytics.']
 ];
