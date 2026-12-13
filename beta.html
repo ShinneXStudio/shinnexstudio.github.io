@@ -98,7 +98,7 @@ nav ul a:hover{color:var(--teal);text-decoration:underline;text-decoration-color
 .why{margin:20px 0 0;padding-left:20px;color:var(--mute);display:grid;gap:8px}
 form,.done{background:#fff;border:2px solid var(--teal);border-radius:6px;padding:clamp(20px,3vw,32px);display:grid;gap:8px}
 form label{font-weight:600}
-form input:not([type=checkbox]){font:16px Barlow,sans-serif;padding:12px 14px;border:2px solid var(--rule);border-radius:6px;min-height:48px;width:100%;margin-bottom:8px;background:#fff;color:var(--ink)}
+form input:not([type=checkbox]):not([type=radio]){font:16px Barlow,sans-serif;padding:12px 14px;border:2px solid var(--rule);border-radius:6px;min-height:48px;width:100%;margin-bottom:8px;background:#fff;color:var(--ink)}
 form input:focus{outline:3px solid var(--yel);outline-offset:1px;border-color:var(--teal)}
 fieldset{border:0;padding:0;margin:4px 0 8px;display:grid;gap:4px}
 legend{font-weight:600;margin-bottom:4px}
@@ -106,6 +106,7 @@ legend{font-weight:600;margin-bottom:4px}
 .chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
 .agree{margin-top:6px}
 .opt{color:var(--mute);font-weight:400}
+[hidden]{display:none!important}
 .err{color:#b3261e;font-weight:600;min-height:1.2em}
 .done h3{font-size:32px}
 .done p{color:var(--mute)}
@@ -186,6 +187,7 @@ footer a{color:#fff}
     <span class="beta">Beta</span>
     <ul>
       <li><a href="#register">Register</a></li>
+      <li><a href="#key">Beta key</a></li>
       <li><a href="#join">How to join</a></li>
       <li><a href="#test">What to test</a></li>
       <li><a href="#report">Report a bug</a></li>
@@ -205,11 +207,11 @@ footer a{color:#fff}
   <div class="wrap">
     <p class="kick">BlitZ 3.4 beta · by: ShinneXStudio</p>
     <h1>Test <span class="word">Blit<svg role="img" aria-label="Z"><use href="#z"/></svg></span> first<small>Help shape BlitZ before it launches.</small></h1>
-    <p class="lock" id="lockNote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5c.8 0 1.5.7 1.5 1.5v8c0 .8-.7 1.5-1.5 1.5h-13c-.8 0-1.5-.7-1.5-1.5v-8c0-.8.7-1.5 1.5-1.5zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z" fill="currentColor"/></svg>Register below. Once you're approved, we'll email you the download links.</p>
+    <p class="lock" id="lockNote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5c.8 0 1.5.7 1.5 1.5v8c0 .8-.7 1.5-1.5 1.5h-13c-.8 0-1.5-.7-1.5-1.5v-8c0-.8.7-1.5 1.5-1.5zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z" fill="currentColor"/></svg>Register below and we'll email you the download links right away. Places are limited.</p>
     <div class="gets">
       <div class="get">
         <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.2l7.5-1v7.3H3zm8.5-1.2L21 2.7v8.8h-9.5zM3 12.5h7.5v7.3L3 18.8zm8.5 0H21v8.8l-9.5-1.3z"/></svg><div><h3>Windows beta</h3><div class="ver" id="winVer">BlitZ-Windows.zip · 68 MB · Windows 10 or 11, 64-bit</div></div></div>
-        <p class="m">Register, and the installer link arrives by email once you're approved. It installs in a minute with Start menu and desktop shortcuts, no admin rights needed.</p>
+        <p class="m">Register, and the installer link arrives by email. It installs in a minute with Start menu and desktop shortcuts, no admin rights needed.</p>
         <a class="btn y" id="dlWin" href="#"><svg><use href="#dl"/></svg>Download Windows beta</a>
       </div>
       <div class="get">
@@ -234,10 +236,11 @@ footer a{color:#fff}
   <div class="wrap">
     <div>
       <h2>Register as a beta tester</h2>
-      <p class="lede">Fill this in once. ShinneXStudio approves each tester, and then your download links arrive by email. Only registered devices can run the beta.</p>
+      <p class="lede">Fill this in once and your download links arrive by email in a minute. There are 100 beta places for Android and 100 for Windows. When they're gone, you'll hear from us when BlitZ is released.</p>
       <ul class="why">
         <li>Use the Google account email that's signed in on your phone. Google Play only lets that account into the test.</li>
         <li>List every phone and PC you'll test on, so they can all be registered.</li>
+        <li>Already installed BlitZ and it shows a device code? Add it below and your beta key comes in the same email.</li>
       </ul>
     </div>
     <form id="regForm" novalidate>
@@ -257,6 +260,13 @@ footer a{color:#fff}
       <input id="rCountry" name="country" autocomplete="country-name" required>
       <label for="rOrg">Ship, company or team <span class="opt">(optional)</span></label>
       <input id="rOrg" name="team" autocomplete="organization">
+      <label for="rCode">Device code from BlitZ's locked screen <span class="opt">(optional)</span></label>
+      <input id="rCode" name="deviceCode" placeholder="XXXXX-XXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="13">
+      <fieldset id="rCodePlat" hidden>
+        <legend>That code is from</legend>
+        <label class="chk"><input type="radio" name="rPlat" value="android" checked> my Android phone</label>
+        <label class="chk"><input type="radio" name="rPlat" value="windows"> my Windows PC</label>
+      </fieldset>
       <details class="terms"><summary>Read the beta terms and privacy notice</summary>
         <p><b>Beta terms.</b> The beta is free and for testing only. It may have bugs, so keep a backup of anything important before you send it. You may not copy, share or resell the beta app or give it to anyone who isn't registered. Copies on unregistered devices stop working. Feedback you send may be used to improve BlitZ. ShinneXStudio may end the beta or remove a tester at any time.</p>
         <p><b>Privacy notice.</b> ShinneXStudio collects the details on this form only to register your devices for the beta, give your Google account access to the Google Play test, and contact you about the beta. They aren't sold or shared, except with Google to grant Play test access. They're kept until the beta ends and then deleted, unless you opt in to updates below. You can ask to see, correct or delete your details at any time by contacting ShinneXStudio.</p>
@@ -278,11 +288,42 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="reg band" id="key">
+  <div class="wrap">
+    <div>
+      <h2>Get your beta key</h2>
+      <p class="lede">Installed BlitZ and it shows a locked screen? Copy the device code it shows, enter it here with the email you registered, and your key arrives by email.</p>
+      <ul class="why">
+        <li>Phones that install BlitZ from Google Play don't need a key.</li>
+        <li>One key per device, up to three devices per tester. Asking again for the same device sends the same key.</li>
+      </ul>
+    </div>
+    <form id="keyForm" novalidate>
+      <label for="kEmail">The email you registered with</label>
+      <input id="kEmail" type="email" autocomplete="email" required>
+      <label for="kCode">Device code</label>
+      <input id="kCode" placeholder="XXXXX-XXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="13" required>
+      <fieldset>
+        <legend>This code is from</legend>
+        <label class="chk"><input type="radio" name="kPlat" value="android" checked> my Android phone</label>
+        <label class="chk"><input type="radio" name="kPlat" value="windows"> my Windows PC</label>
+      </fieldset>
+      <p class="err" id="kErr" role="alert"></p>
+      <button class="btn y" type="submit" id="kBtn">Email me my key</button>
+    </form>
+    <div class="done" id="keyDone" hidden>
+      <h3 id="keyHead"></h3>
+      <p id="keyMsg"></p>
+      <button class="reset" type="button" id="keyAgain">Get a key for another device</button>
+    </div>
+  </div>
+</section>
+
 <section class="join band" id="join">
   <div class="wrap">
     <h2>How to join</h2>
     <div class="cols">
-      <div class="col"><b class="n">1</b><h3>Get registered</h3><ol><li>Fill in the <strong>registration form</strong> above with the <strong>Google account email</strong> you use on your phone.</li><li>List the devices you'll test on, for example <strong>an Android phone and the office PC</strong>.</li><li>Wait for the approval email with your <strong>download links</strong>.</li></ol></div>
+      <div class="col"><b class="n">1</b><h3>Get registered</h3><ol><li>Fill in the <strong>registration form</strong> above with the <strong>Google account email</strong> you use on your phone.</li><li>List the devices you'll test on, for example <strong>an Android phone and the office PC</strong>.</li><li>Check your email for your <strong>download links</strong>. If BlitZ shows a locked screen, get your <strong>beta key</strong> below the form.</li></ol></div>
       <div class="col"><b class="n">2</b><h3>Android</h3><ol><li>On your phone, open the <strong>Google Play test link</strong> from your email, signed in with the registered account.</li><li>Tap <strong>Become a tester</strong>, then the link to Google Play.</li><li>Install BlitZ. Updates arrive from Play like any app.</li></ol></div>
       <div class="col"><b class="n">3</b><h3>Windows</h3><ol><li>Open the <strong>Windows download link</strong> from your email and run <strong>BlitZ-Setup-3.4.0-beta.exe</strong>.</li><li>If Windows shows "Windows protected your PC", click More info, then Run anyway.</li><li>Allow BlitZ through the firewall so phones can reach it.</li></ol></div>
     </div>
@@ -389,16 +430,18 @@ rf.addEventListener('submit', async e => {
   if (!v('rCountry')) { err.textContent = 'Please enter your country.'; return; }
   if (!document.getElementById('rAge').checked || !document.getElementById('rAgree').checked || !document.getElementById('rPriv').checked) { err.textContent = 'Please confirm your age and agree to the beta terms and privacy notice.'; return; }
   err.textContent = '';
-  const data = { name: v('rName'), email: v('rEmail'), phone: v('rPhone'), devices: devs.join(', '), country: v('rCountry'), team: v('rOrg'), adult: 'yes', terms: 'yes', privacy: 'yes', updates: document.getElementById('rNews').checked ? 'yes' : 'no', date: new Date().toLocaleString() };
+  const data = { name: v('rName'), email: v('rEmail'), phone: v('rPhone'), devices: devs.join(', '), country: v('rCountry'), team: v('rOrg'), adult: 'yes', terms: 'yes', privacy: 'yes', updates: document.getElementById('rNews').checked ? 'yes' : 'no', deviceCode: v('rCode'), platform: (document.querySelector('input[name=rPlat]:checked') || {}).value || '', date: new Date().toLocaleString() };
+  if (v('rCode') && !codeOk(v('rCode'))) { err.textContent = 'That device code doesn\'t look right. It has 10 letters and digits, like K7P2Q-X9M4T. Leave it empty if you don\'t have one yet.'; return; }
   const text = 'BlitZ beta registration\nName: '+data.name+'\nGoogle account: '+data.email+'\nPhone model: '+data.phone+'\nTesting on: '+data.devices+'\nCountry: '+data.country+(data.team?'\nTeam: '+data.team:'')+'\n18 or older: yes\nAgreed to beta terms and privacy notice: yes\nUpdates after beta: '+data.updates+'\nDate: '+data.date;
   const msg = document.getElementById('regMsg'), btn = document.getElementById('rBtn');
-  let sent = false;
+  let sent = false, state = '';
   if (CONFIG.registerEndpoint) {
     btn.disabled = true; btn.textContent = 'Registering...';
     try {
       const res = await fetch(CONFIG.registerEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
       const j = await res.json().catch(() => ({}));
       sent = res.ok && j.ok !== false;
+      if (sent) state = j.state || 'sent';
     } catch (x) { sent = false; }
     btn.disabled = false; btn.textContent = 'Register for the beta';
     if (!sent) { err.textContent = 'Registration could not be sent. Check your connection and try again.'; return; }
@@ -406,8 +449,10 @@ rf.addEventListener('submit', async e => {
   const rt = document.getElementById('regText'), rc = document.getElementById('regCopy');
   rt.textContent = text;
   if (sent) {
-    document.querySelector('#regDone h3').textContent = 'Registration received';
-    msg.textContent = 'Thanks. We\'ve sent a confirmation to '+data.email+'. Once you\'re approved, a second email brings your download links. Check Spam or Promotions if you don\'t see them.';
+    document.querySelector('#regDone h3').textContent = state === 'full' ? 'The beta is full' : 'You\'re in';
+    msg.textContent = state === 'full'
+      ? 'Thanks for signing up. All beta places for your devices are taken, so please wait for the official release. We\'ve emailed '+data.email+' and will email you again when BlitZ is out.'
+      : 'Thanks. Your download links are on their way to '+data.email+(data.deviceCode ? ', with your beta key' : '')+'. Check Spam or Promotions if you don\'t see them in a few minutes.';
     rt.hidden = true; rc.hidden = true;
   } else {
     document.querySelector('#regDone h3').textContent = 'Registration isn\'t open yet';
@@ -417,8 +462,37 @@ rf.addEventListener('submit', async e => {
   rf.hidden = true; document.getElementById('regDone').hidden = false;
   document.getElementById('regDone').scrollIntoView({ block: 'start' });
 });
+const codeOk = c => /^[A-Z2-7018]{10}$/.test(String(c).toUpperCase().replace(/[^A-Z0-9]/g, ''));
+const rCode = document.getElementById('rCode');
+rCode.addEventListener('input', () => { document.getElementById('rCodePlat').hidden = !rCode.value.trim(); });
+
+const kf = document.getElementById('keyForm');
+kf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = document.getElementById('kEmail').value.trim(), code = document.getElementById('kCode').value.trim();
+  const plat = document.querySelector('input[name=kPlat]:checked').value, err = document.getElementById('kErr'), btn = document.getElementById('kBtn');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter the email you registered with.'; return; }
+  if (!codeOk(code)) { err.textContent = 'A device code has 10 letters and digits, like K7P2Q-X9M4T.'; return; }
+  if (!CONFIG.registerEndpoint) { err.textContent = 'Beta keys aren\'t open yet. Please try again soon.'; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending...';
+  let j = null;
+  try {
+    const res = await fetch(CONFIG.registerEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'key', email, deviceCode: code, platform: plat }) });
+    j = await res.json();
+  } catch (x) { j = null; }
+  btn.disabled = false; btn.textContent = 'Email me my key';
+  if (!j || j.ok === false) { err.textContent = j && j.error === 'bad code' ? 'That device code doesn\'t look right. Check it on BlitZ\'s locked screen.' : 'Couldn\'t send that. Check your connection and try again.'; return; }
+  const H = { sent: ['Key on its way', 'Your beta key is on its way to '+email+'. Paste it on BlitZ\'s locked screen. Check Spam or Promotions if you don\'t see it.'],
+    unknown: ['Register first', 'We couldn\'t find a registration for '+email+'. Use the form above first, with the same email.'],
+    full: ['The beta is full', 'All '+(plat === 'windows' ? 'Windows' : 'Android')+' beta places are taken, so please wait for the official release. We\'ll email you when BlitZ is out.'],
+    limit: ['Three devices already', 'You already have beta keys for three devices, which is the most per tester.'] }[j.state] || ['Done', 'Check your email.'];
+  document.getElementById('keyHead').textContent = H[0]; document.getElementById('keyMsg').textContent = H[1];
+  kf.hidden = true; document.getElementById('keyDone').hidden = false;
+});
+document.getElementById('keyAgain').addEventListener('click', () => { document.getElementById('kCode').value = ''; kf.hidden = false; document.getElementById('keyDone').hidden = true; document.getElementById('kCode').focus(); });
+
 document.getElementById('regAgain').addEventListener('click', () => {
-  rf.reset(); rf.hidden = false; document.getElementById('regDone').hidden = true;
+  rf.reset(); rf.hidden = false; document.getElementById('regDone').hidden = true; document.getElementById('rCodePlat').hidden = true;
   document.getElementById('rName').focus();
 });
 document.getElementById('regCopy').addEventListener('click', async ev => {
@@ -466,7 +540,9 @@ const faqs = [
   ['Can I share the beta with a friend?','No. Beta copies only work on registered devices. A copy shared any other way locks and shows a warning. Your friend can register on this page instead.'],
   ['Why does my BlitZ show "beta, unauthorised sharing prohibited"?','That device isn\'t on the tester register yet, or the app wasn\'t installed from Google Play. Register on this page, then install from the Google Play link.'],
   ['Do I pay for anything?','No. The beta is free.'],
-  ['I registered but didn\'t get the links.','The links come after your registration is approved, which can take a little while. Look in Spam or Promotions too. If nothing arrives within a day, contact ShinneXStudio.'],
+  ['I registered but didn\'t get the links.','They\'re sent within a minute or two. Look in Spam or Promotions too. If nothing arrives within a day, contact ShinneXStudio.'],
+  ['BlitZ shows a locked screen with a device code.','Copy that code and use Get your beta key on this page with the email you registered. The key arrives by email and works on that device only.'],
+  ['What if the beta is full?','There are 100 places for Android and 100 for Windows. If they\'re taken, you\'ll get an email saying so, and another one when BlitZ is officially released.'],
   ['How do I update?','On Android, Google Play updates BlitZ like any other app. On Windows, you\'ll get an email with each new installer. Run it and it updates BlitZ in place.'],
   ['Does it still work offline?','Yes. BlitZ never needs the internet to send files. Google Play only needs a connection to install or update the app.'],
   ['Will my files be shared with anyone?','No. Files go straight between your own devices. BlitZ has no accounts, no ads and no analytics.']
