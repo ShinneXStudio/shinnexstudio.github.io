@@ -208,30 +208,31 @@ function testEmail() { const me = Session.getEffectiveUser().getEmail(); sendTes
 const BETA_KEY_LAST_DAY = '2027-02-28';   // last day a beta key works (about 2 months of beta)
 const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
+const _0n = BigInt(0), _1n = BigInt(1), _2n = BigInt(2), _3n = BigInt(3), _8n = BigInt(8), _255n = BigInt(255);   // Apps Script's editor rejects BigInt literals like 0n
 // ---- P-256 curve ----
-const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
-const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
-const A = P - 3n;
-const G = [0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n,
-           0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n];
-const mod = (a, m) => { const r = a % m; return r < 0n ? r + m : r; };
-function inv(a, m) { let [x0, x1, b, c] = [0n, 1n, m, mod(a, m)]; while (c) { const q = b / c; [b, c] = [c, b - q * c]; [x0, x1] = [x1, x0 - q * x1]; } return mod(x0, m); }
+const P = BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff');
+const N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
+const A = P - _3n;
+const G = [BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'),
+           BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')];
+const mod = (a, m) => { const r = a % m; return r < _0n ? r + m : r; };
+function inv(a, m) { let [x0, x1, b, c] = [_0n, _1n, m, mod(a, m)]; while (c) { const q = b / c; [b, c] = [c, b - q * c]; [x0, x1] = [x1, x0 - q * x1]; } return mod(x0, m); }
 function padd(p, q) {
   if (!p) return q; if (!q) return p;
-  if (p[0] === q[0] && mod(p[1] + q[1], P) === 0n) return null;
+  if (p[0] === q[0] && mod(p[1] + q[1], P) === _0n) return null;
   const l = p[0] === q[0] && p[1] === q[1]
-    ? mod((3n * p[0] * p[0] + A) * inv(2n * p[1], P), P)
+    ? mod((_3n * p[0] * p[0] + A) * inv(_2n * p[1], P), P)
     : mod((q[1] - p[1]) * inv(q[0] - p[0], P), P);
   const x = mod(l * l - p[0] - q[0], P);
   return [x, mod(l * (p[0] - x) - p[1], P)];
 }
-function pmul(k, p) { let r = null, a = p; while (k > 0n) { if (k & 1n) r = padd(r, a); a = padd(a, a); k >>= 1n; } return r; }
+function pmul(k, p) { let r = null, a = p; while (k > _0n) { if (k & _1n) r = padd(r, a); a = padd(a, a); k >>= _1n; } return r; }
 
 // ---- bytes ----
 const ub = a => a.map(x => x & 255);                       // Apps Script bytes are signed
 const sb = a => a.map(x => (x > 127 ? x - 256 : x));
-const toBig = b => b.reduce((n, x) => (n << 8n) | BigInt(x & 255), 0n);
-function toBytes(n, len) { const o = []; for (let i = 0; i < len; i++) { o.unshift(Number(n & 255n)); n >>= 8n; } return o; }
+const toBig = b => b.reduce((n, x) => (n << _8n) | BigInt(x & 255), _0n);
+function toBytes(n, len) { const o = []; for (let i = 0; i < len; i++) { o.unshift(Number(n & _255n)); n >>= _8n; } return o; }
 const sha256 = b => ub(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, sb(b)));
 const hmac = (key, msg) => ub(Utilities.computeHmacSha256Signature(sb(msg), sb(key)));
 
@@ -245,10 +246,10 @@ function ecdsaSign(d, msg) {
   for (;;) {
     V = hmac(K, V);
     const k = toBig(V);
-    if (k > 0n && k < N) {
+    if (k > _0n && k < N) {
       const r = mod(pmul(k, G)[0], N);
       const s = mod(inv(k, N) * (z + r * d), N);
-      if (r && s) return toBytes(r, 32).concat(toBytes(s > N / 2n ? N - s : s, 32));
+      if (r && s) return toBytes(r, 32).concat(toBytes(s > N / _2n ? N - s : s, 32));
     }
     K = hmac(K, V.concat([0])); V = hmac(K, V);
   }
@@ -264,7 +265,7 @@ function betaPrivate() {
   if (!hex) {
     let seed = [];
     for (let i = 0; i < 8; i++) seed = seed.concat(Utilities.newBlob(Utilities.getUuid() + Date.now() + Math.random()).getBytes());
-    const d = mod(toBig(sha256(ub(seed))), N - 1n) + 1n;
+    const d = mod(toBig(sha256(ub(seed))), N - _1n) + _1n;
     hex = d.toString(16);
     props.setProperty('BETA_SIGNING_KEY', hex);
   }
