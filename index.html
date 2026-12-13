@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlitZ website</title>
+<meta name="claude:search" content="Website for BlitZ, an offline file-sharing app for Android and Windows that sends photos, videos, documents, folders and apps over Wi-Fi hotspot or Bluetooth with no internet. It features the 30-second video ad, scenes from a ship's bridge and mess room, features, a Free versus Pro comparison, downloads, what's new, FAQ and contact. Teal, white and yellow with drawn cyan lightning, like a product landing page.">
+<meta name="description" content="BlitZ: Lightning Fast Sharing. Send photos, videos, documents, folders and apps between phones and PCs over hotspot or Bluetooth. No internet needed. Free for Android and Windows.">
+<meta property="og:title" content="BlitZ: Lightning Fast Sharing">
+<meta property="og:description" content="Send photos, videos, folders and apps between phone and PC with no internet. Free for Android and Windows.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#0b7d83;--deep:#053a3f;--ink:#0d2b2e;--mute:#4d6a6d;--white:#fff;--paper:#f4fbfb;--yel:#ffcc1f;--cyan:#5ef2ff;--rule:#cfe5e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--teal)}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.02;margin:0;font-weight:800;font-style:italic}
+h2{font-size:clamp(36px,5vw,56px)}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin-inline:auto}
+.lede{font-size:19px;color:var(--mute);max-width:58ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:6px;font:700 17px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.y{background:var(--yel);color:var(--ink);box-shadow:0 4px 0 #c99a00}
+.y:hover{transform:translateY(1px);box-shadow:0 3px 0 #c99a00}
+.w{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.w:hover{box-shadow:inset 0 0 0 2px #fff;background:rgba(255,255,255,.08)}
+.t{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--deep)}
+.o{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+
+/* wordmark */
+.word{font:italic 800 1em/1 "Barlow Condensed",sans-serif;display:inline-flex;align-items:flex-end;letter-spacing:-.01em}
+.word svg{height:.92em;width:.66em;margin-left:.03em;margin-bottom:.04em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:10px 0;max-width:1200px}
+nav{padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:30px}
+.logo img{width:38px;height:38px;border-radius:9px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:600}
+nav ul a:hover{color:var(--teal);text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:3px;text-underline-offset:6px}
+nav .btn{min-height:44px;padding:8px 18px}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--teal);color:#fff;position:relative;padding-bottom:clamp(90px,10vw,140px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1}
+.kick{font-weight:600;color:var(--yel);margin-bottom:10px}
+.hero h1{font-size:clamp(88px,13vw,150px);line-height:.9}
+.hero h1 .word svg{filter:drop-shadow(0 0 10px rgba(94,242,255,.7))}
+.hero .sub{font:italic 800 clamp(28px,3.4vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:14px 0 16px}
+.hero p.c{color:#dff5f5;font-size:19px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.frame{background:#fff;padding:10px 10px 44px;border-radius:4px;transform:rotate(1.2deg);box-shadow:0 24px 50px -18px rgba(0,20,22,.6);position:relative}
+.frame video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.frame .cap{position:absolute;left:14px;right:14px;bottom:10px;color:var(--ink);font:italic 700 19px "Barlow Condensed",sans-serif;display:flex;justify-content:space-between;gap:10px}
+.frame .cap span:last-child{color:var(--mute);font-style:normal;font:500 14px Barlow,sans-serif;align-self:center}
+.tape{position:absolute;width:110px;height:30px;background:rgba(255,204,31,.85);top:-14px;left:40px;transform:rotate(-6deg)}
+.bolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(50px,7vw,90px);display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.frame{transform:none}}
+
+/* lightning drawing */
+.zap .glow{stroke:var(--cyan);stroke-width:9;opacity:.28;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.zap .core{stroke:var(--cyan);stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.zap .hot{stroke:#fff;stroke-width:1.2;fill:none;stroke-linejoin:round}
+.zap .spark{stroke:var(--yel);stroke-width:2;fill:none;stroke-linecap:round}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .3s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flick{animation:flick 3.2s 2.8s infinite steps(1)}
+@keyframes flick{0%,100%{opacity:1}6%{opacity:.35}8%{opacity:1}52%{opacity:.6}54%{opacity:1}}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photo{position:relative;margin:0}
+.photo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px}
+.photo figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.photo.small{position:absolute;width:44%;right:-4%;bottom:-18%;border:8px solid #fff;box-shadow:0 18px 40px -16px rgba(0,30,33,.5);transform:rotate(-2deg)}
+.photo.small img{aspect-ratio:4/3;border-radius:0}
+.sig{margin-top:24px;font:italic 700 22px "Barlow Condensed",sans-serif;color:var(--teal)}
+.sig small{display:block;font:500 15px Barlow,sans-serif;color:var(--mute);font-style:normal}
+@media(max-width:900px){.story .wrap{grid-template-columns:minmax(0,1fr)}.photo.small{position:relative;right:auto;bottom:auto;width:70%;margin:14px 0 0 auto}}
+
+/* features */
+.feat{background:var(--paper);border-top:1px solid var(--rule)}
+.flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);margin-top:44px}
+.fi{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:22px 0;border-top:2px solid var(--rule)}
+.fi svg{width:26px;height:34px}
+.fi h3{font-size:25px}
+.fi p{color:var(--mute);margin-top:4px}
+.pt{display:inline-block;background:var(--yel);color:var(--ink);font:700 13px Barlow,sans-serif;font-style:normal;padding:2px 8px;border-radius:3px;vertical-align:4px;margin-left:8px}
+@media(max-width:760px){.flist{grid-template-columns:minmax(0,1fr)}}
+
+/* how */
+.how{background:var(--yel);position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:44px;position:relative}
+.step b{display:block;font:italic 800 72px/1 "Barlow Condensed",sans-serif;color:var(--teal)}
+.step h3{margin-top:6px}
+.step p{margin-top:8px;color:#3b3510}
+.how svg.line{position:absolute;left:0;right:0;top:28px;width:100%;height:40px;pointer-events:none}
+.how .zap .core{stroke:var(--teal)}.how .zap .glow{stroke:#fff;opacity:.6}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}.how svg.line{display:none}}
+
+/* showcase */
+.show{background:var(--deep);color:#fff}
+.show .lede{color:#bfe3e4}
+.sgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);margin-top:44px;align-items:start}
+.shot{margin:0}
+.shot video{width:100%;border-radius:3px;background:#000}
+.shot.tall video{aspect-ratio:9/16;object-fit:cover;max-height:560px}
+.shot figcaption{margin-top:14px;color:#bfe3e4;font-size:16px;max-width:52ch}
+.shot b{display:block;color:#fff;font:italic 700 24px "Barlow Condensed",sans-serif;margin-bottom:2px}
+@media(max-width:760px){.sgrid{grid-template-columns:minmax(0,1fr)}.shot.tall video{max-height:440px}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px;border:2px solid var(--teal);border-radius:6px;overflow:hidden}
+.plan{padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column}
+.plan.pro{background:var(--teal);color:#fff}
+.plan .amt{font:italic 800 56px/1 "Barlow Condensed",sans-serif;margin:12px 0 2px}
+.plan .amt small{font:500 17px Barlow,sans-serif;color:var(--mute)}
+.plan.pro .amt small,.plan.pro .incl,.plan.pro .sm{color:#d3f0f0}
+.plan .incl{color:var(--mute);font-size:15px}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px;flex:1}
+.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:600}
+.plan li svg{width:18px;height:24px;margin-top:2px}
+.sm{display:block;color:var(--mute);font-size:15px;font-weight:400}
+.tag{display:inline-block;background:var(--yel);color:var(--ink);font:700 14px Barlow,sans-serif;padding:3px 10px;border-radius:3px;margin-left:10px;vertical-align:5px;font-style:normal}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.perks div{border-top:4px solid var(--yel);padding-top:14px}
+.perks b{display:block;font:italic 700 23px/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}
+.perks span{color:var(--mute);font-size:16px}
+@media(max-width:800px){.plans,.perks{grid-template-columns:minmax(0,1fr)}}
+
+/* download */
+.dl{background:var(--teal);color:#fff;position:relative}
+.dl .lede{color:#d3f0f0}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px}
+.d{padding:6px clamp(16px,2.5vw,32px) 10px;border-left:2px solid rgba(255,255,255,.3);display:flex;flex-direction:column;gap:12px}
+.d:first-child{border-left:0;padding-left:0}
+.d .os{display:flex;align-items:center;gap:12px}
+.d .os svg{width:34px;height:34px;color:var(--yel)}
+.d h3{font-size:30px}
+.d .meta{color:#d3f0f0;font-size:16px;flex:1}
+.dl .note{margin-top:30px;color:#d3f0f0;font-size:15px;max-width:80ch}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr);gap:28px}.d{border-left:0;padding:0;border-top:2px solid rgba(255,255,255,.3);padding-top:22px}.d:first-child{border-top:0;padding-top:0}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:44px}
+.v{border-top:4px solid var(--rule);padding-top:16px}
+.v.now{border-color:var(--yel)}
+.v b{font:italic 800 44px/1 "Barlow Condensed",sans-serif;color:var(--teal)}
+.v small{display:block;color:var(--mute);font-size:14px;margin:4px 0 10px}
+.v ul{margin:0;padding-left:18px;font-size:16px;display:grid;gap:4px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tl{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{background:var(--paper);border-top:1px solid var(--rule)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,64px)}
+details{border-bottom:2px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+@media(max-width:800px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--yel)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:end}
+.contact .lede{color:#3b3510}
+.addr{font:italic 800 clamp(28px,3.4vw,40px)/1.1 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.contact .tip{color:#3b3510;font-size:16px;margin-top:14px}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--deep);color:#bfe3e4;padding:40px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 20px}
+.flinks a,.flinks button{color:#fff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:10px 0}
+.flinks a:hover,.flinks button:hover{color:var(--yel)}
+
+dialog{border:0;border-top:6px solid var(--yel);border-radius:6px;padding:0;max-width:540px;width:calc(100% - 32px);background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,30,33,.45)}
+dialog::backdrop{background:rgba(5,58,63,.7)}
+.mb{padding:30px;position:relative}
+.mb h3{font-size:34px;font-style:italic;font-weight:800}
+.mb p{color:var(--mute);margin-top:12px}
+.mb .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:28px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.flick{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="z" viewBox="0 0 36 48"><path d="M3 3h30L14 22h12L4 46l7-17H2l12-15H3z" fill="#ffcc1f" stroke="#fff3b0" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="tick" viewBox="0 0 18 24"><path d="M11 1L3 13h5l-2 10 9-13h-5l3-9z" fill="currentColor"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BlitZ home"><img src="assets/icon-256.png" alt=""><span class="word">Blit<svg><use href="#z"/></svg></span></a>
+    <ul>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Free &amp; Pro</a></li>
+      <li><a href="#whats-new">What's new</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="betaL" href="beta.html">Beta</a></li>
+    </ul>
+    <a class="btn y" href="#download"><svg><use href="#dl"/></svg>Download</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <svg class="bolts zap" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+    <g class="flick">
+      <path class="glow draw" d="M-20 665 L90 640 L130 672 L240 622 L270 650 L380 610 L420 640 L520 590 L560 615 L660 575"/>
+      <path class="core draw" d="M-20 665 L90 640 L130 672 L240 622 L270 650 L380 610 L420 640 L520 590 L560 615 L660 575"/>
+      <path class="hot draw" d="M-20 665 L90 640 L130 672 L240 622 L270 650 L380 610 L420 640 L520 590 L560 615 L660 575"/>
+      <path class="spark" d="M240 622 l-14 -20 M380 610 l10 22 M520 590 l-18 -12 M130 672 l6 14"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="kick">BlitZ 3.3 for Android and Windows</p>
+      <h1><span class="word">Blit<svg role="img" aria-label="Z"><use href="#z"/></svg></span></h1>
+      <p class="sub">Lightning fast transfer.<br>No internet needed.</p>
+      <p class="c">Send photos, videos, documents, whole folders and installed apps between your phone and PC, or phone to phone. It runs over the hotspot or Bluetooth, so you don't need signal, a cloud or an account.</p>
+      <div class="cta">
+        <a class="btn y" href="#download"><svg><use href="#dl"/></svg>Download free</a>
+        <a class="btn w" href="#pricing">Get BlitZ Pro</a>
+      </div>
+    </div>
+    <div id="ad">
+      <div class="frame">
+        <span class="tape" aria-hidden="true"></span>
+        <video id="advid" controls playsinline preload="metadata" poster="assets/poster.jpg">
+          <source src="assets/blitz-ad.mp4" type="video/mp4">
+        </video>
+        <div class="cap"><span>Watch the ad</span><span>30 seconds, sound on</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="edge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V52 L140 70 L180 38 L330 62 L372 24 L520 58 L560 30 L700 66 L742 18 L900 56 L940 34 L1080 64 L1120 40 L1200 58 V90z" fill="#fff"/></svg>
+</header>
+
+<section class="story band" id="story">
+  <div class="wrap">
+    <div style="position:relative">
+      <figure class="photo"><img src="assets/still-bridge.jpg" alt="Ship officer on the bridge holding a phone full of photos, laptop on the chart table" loading="lazy"><figcaption>On the bridge: hundreds of voyage photos and no signal.</figcaption></figure>
+      <figure class="photo small"><img src="assets/still-crew.jpg" alt="Three crew members in the mess room smiling at their phones" loading="lazy"></figure>
+    </div>
+    <div>
+      <h2>Made at sea, for people who share a lot with no signal</h2>
+      <p class="lede">BlitZ began on board a ship. The crew needed to move big batches of photos, reports and videos between phones and the bridge PC every day, often with no internet at all. So it was built to work on its own hotspot, to shrink photos before sending, and to finish the job even when the Wi-Fi drops.</p>
+      <p class="sig">ShinneXStudio<small>Maker of BlitZ</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="feat band" id="features">
+  <div class="wrap">
+    <h2>What it moves, and how it keeps going</h2>
+    <div class="flist" id="flist"></div>
+  </div>
+</section>
+
+<section class="how band" id="how">
+  <div class="wrap">
+    <h2>Three taps from phone to PC</h2>
+    <div class="steps">
+      <svg class="line zap" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="glow" d="M60 20 L200 12 L230 28 L380 8 L410 26 L560 14 L600 30 L760 10 L790 26 L940 12 L980 28 L1140 18"/><path class="core" d="M60 20 L200 12 L230 28 L380 8 L410 26 L560 14 L600 30 L760 10 L790 26 L940 12 L980 28 L1140 18"/></svg>
+      <div class="step"><b>1</b><h3>Connect</h3><p>Turn on the PC's hotspot from BlitZ, or the phone's, and join it. Or pair once over Bluetooth. The devices find each other.</p></div>
+      <div class="step"><b>2</b><h3>Pick</h3><p>Tap Add and choose files, a folder with its subfolders, photos and videos, or installed apps. On the PC, drop them on the window.</p></div>
+      <div class="step"><b>3</b><h3>Send</h3><p>Tick the device and tap Send to PC or Send to Phone. Enter the PIN the first time, and after that they remember each other.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="show band" id="action">
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <div class="sgrid">
+      <figure class="shot tall"><video autoplay muted loop playsinline preload="metadata" poster="assets/BlitZ-intro-3D.jpg" src="assets/BlitZ-intro-3D.mp4"></video><figcaption><b>The opening</b>A three-second 3D intro plays when BlitZ starts. Tap to skip it. With Pro you can turn it off.</figcaption></figure>
+      <figure class="shot"><video autoplay muted loop playsinline preload="metadata" poster="assets/progress-sample-strike.jpg" src="assets/progress-sample-strike.mp4"></video><figcaption><b>Lightning progress</b>While files move, the progress bar is a chain of blue lightning with yellow crackles, in the light and dark themes. It turns into a steady cyan line when the batch is done.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="price band" id="pricing">
+  <div class="wrap">
+    <h2>Free to use. Pro when you want more.</h2>
+    <p class="lede">Everything you need to send files is free. Pro adds the time savers: smaller files, resuming broken transfers and sending to many devices at once. You pay once and keep it, with no subscription and no ads, and it works fully offline.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>BlitZ Free</h3>
+        <div class="amt">Free <small>forever</small></div>
+        <p class="incl">Everything you need to move files</p>
+        <ul id="freeL"></ul>
+        <a class="btn o" href="#download"><svg><use href="#dl"/></svg>Download free</a>
+      </div>
+      <div class="plan pro">
+        <h3>BlitZ Pro<span class="tag">One-time unlock</span></h3>
+        <div class="amt" id="proPrice">Pay once <small>per platform</small></div>
+        <p class="incl">Everything in Free, plus</p>
+        <ul id="proL"></ul>
+        <button class="btn y" id="buy" type="button">Buy BlitZ Pro</button>
+      </div>
+    </div>
+    <div class="perks">
+      <div><b>One Pro device covers the transfer</b><span>If the sender has Pro, the Pro features work even when the receivers use the free app. Buy it once for the ship, and the crew receives for free.</span></div>
+      <div><b>Pro works offline</b><span>On Android, Google Play remembers your purchase with no connection. On Windows, you enter a licence key for that PC once, and the PC checks it itself.</span></div>
+      <div><b>No ads, ever</b><span>Ads would need the internet, so BlitZ never shows them, on Free or Pro.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dl band" id="download">
+  <div class="wrap">
+    <h2>Download BlitZ 3.3</h2>
+    <p class="lede">It's free for Android and Windows. Install it on both devices and you're ready to send.</p>
+    <div class="dgrid">
+      <div class="d">
+        <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12v8.5a1.5 1.5 0 0 1-1.5 1.5H15v2.5a1.25 1.25 0 0 1-2.5 0V19h-1v2.5a1.25 1.25 0 0 1-2.5 0V19H7.5A1.5 1.5 0 0 1 6 17.5zm-2.75 0A1.25 1.25 0 0 1 4.5 10.25v5a1.25 1.25 0 0 1-2.5 0v-5A1.25 1.25 0 0 1 3.25 9zm17.5 0A1.25 1.25 0 0 1 22 10.25v5a1.25 1.25 0 0 1-2.5 0v-5A1.25 1.25 0 0 1 20.75 9zM8.2 3.3l-1-1.6a.4.4 0 0 1 .7-.4l1 1.7A6.9 6.9 0 0 1 12 2.3c1.1 0 2.2.3 3.1.7l1-1.7a.4.4 0 0 1 .7.4l-1 1.6A5.8 5.8 0 0 1 18 8H6a5.8 5.8 0 0 1 2.2-4.7zM9.5 5.2a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg><h3>Android</h3></div>
+        <p class="meta">BlitZ.apk, 1.3 MB, for Android 8 or newer. Open the file on your phone and allow "Install unknown apps" if it asks.</p>
+        <a class="btn y" id="dlAndroid" href="#"><svg><use href="#dl"/></svg>Download for Android</a>
+      </div>
+      <div class="d">
+        <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.2l7.5-1v7.3H3zm8.5-1.2L21 2.7v8.8h-9.5zM3 12.5h7.5v7.3L3 18.8zm8.5 0H21v8.8l-9.5-1.3z"/></svg><h3>Windows</h3></div>
+        <p class="meta">BlitZ-Windows.zip, 68 MB, for Windows 10 or 11 (64-bit). Unzip it and run BlitZ.exe. There's nothing else to install.</p>
+        <a class="btn y" id="dlWin" href="#"><svg><use href="#dl"/></svg>Download for Windows</a>
+      </div>
+      <div class="d">
+        <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><h3>iPhone</h3></div>
+        <p class="meta">There's nothing to install. On the PC, choose Connection, then Show iPhone QR codes, and scan the code with the iPhone camera. Safari opens and sends files to the PC. Pro adds sending from the PC to the iPhone.</p>
+        <a class="btn w" href="#faq">How iPhone works</a>
+      </div>
+    </div>
+    <p class="note">Windows may show a SmartScreen warning the first time. Click More info, then Run anyway. When BlitZ asks to get through the firewall, allow it so phones can reach the PC.</p>
+  </div>
+</section>
+
+<section class="news band" id="whats-new">
+  <div class="wrap">
+    <h2>What's new</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <div><h2>Questions</h2><p class="lede">For the full manual, open Help, then How to use, inside the app. It explains every menu.</p></div>
+    <div id="faqL"></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lede">Found a bug? Need licences for a crew's PCs, or have an idea for the next version? Send a message.</p>
+    </div>
+    <div>
+      <div id="cmail"></div>
+      <p class="tip">When you report a problem, tell us which devices you used (for example, an Android phone to a Windows PC), whether you used the hotspot or Bluetooth, and what you were sending.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/icon-256.png" alt=""><span class="word">Blit<svg><use href="#z"/></svg></span></a>
+    <div class="flinks"><a href="#download">Download</a><a href="#pricing">Free &amp; Pro</a><a href="#whats-new">What's new</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="betaL" href="beta.html">Join the beta</a><button type="button" id="privBtn">Privacy policy</button><button type="button" id="termsBtn">Terms</button></div>
+    <span>BlitZ: Lightning Fast Sharing · Created by ShinneXStudio · © <span id="yr">2026</span></span>
+  </div>
+</footer>
+
+<dialog id="buyDlg" aria-labelledby="buyT">
+  <div class="mb">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h3 id="buyT">BlitZ Pro is almost here</h3>
+    <p>Pro will be a one-time unlock inside the app, paid once for each platform. On Android you'll buy it through Google Play. On Windows you'll get a licence key for your PC.</p>
+    <p>Until then, download the free app. Everything you send today keeps working, and Pro will switch on in the same app when it launches.</p>
+    <div class="row"><a class="btn t" href="#download" id="buyDl"><svg><use href="#dl"/></svg>Download free now</a></div>
+  </div>
+</dialog>
+
+<dialog id="privDlg" aria-labelledby="privT">
+  <div class="mb">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h3 id="privT">Privacy policy</h3>
+    <p>BlitZ works fully offline. Files go straight from one of your devices to another over your own hotspot, Wi-Fi or Bluetooth. They are never uploaded to a server.</p>
+    <p>BlitZ has no accounts, no ads and no analytics, and it collects no personal data. Paired devices and settings are stored only on your device. You can clear them with Edit, then Forget paired devices.</p>
+    <p>BlitZ asks for these permissions. It uses Nearby devices and Bluetooth to find and connect to devices, Photos and videos and storage to pick and save files, and Notifications to show transfer progress. It reads the list of installed apps only so you can choose an app to send.</p>
+    <p>If you buy Pro through Google Play, Google handles the purchase under its own privacy policy. This website collects no data either.</p>
+  </div>
+</dialog>
+
+<dialog id="termsDlg" aria-labelledby="termsT">
+  <div class="mb">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h3 id="termsT">Terms of use</h3>
+    <p>You can use and share BlitZ Free at no cost, at home or at work. A BlitZ Pro licence unlocks Pro on the device it was bought for.</p>
+    <p>Only send files you have the right to share. BlitZ is provided as is, so keep your own backup of anything important before you move it.</p>
+  </div>
+</dialog>
+
+<script>
+{
+/* ---- Edit these before going live ---- */
+const CONFIG = {
+  androidUrl: "https://drive.google.com/drive/folders/1MnUg39fK8Tr-SJt88F5vcPzsohbap8Av",
+  windowsUrl: "https://drive.google.com/drive/folders/1MnUg39fK8Tr-SJt88F5vcPzsohbap8Av",
+  buyUrl: "",        /* checkout page. Empty = show the "coming soon" box */
+  proPrice: "",      /* e.g. "$4.99". Empty = "Pay once" */
+  contactEmail: "",  /* public support address. Empty = "coming soon" */
+  betaUrl: "beta.html"
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tick = c => '<svg style="color:'+c+'"><use href="#tick"/></svg>';
+
+const features = [
+  ['Photos, videos and documents', 'Send any file in any direction: phone to PC, PC to phone, or phone to phone.', 0],
+  ['Whole folders', 'Folders arrive with every subfolder in place, so a trip stays sorted by day.', 0],
+  ['Hotspot or Bluetooth', 'Use the PC or phone hotspot for speed, or Bluetooth for a few documents. There\'s no internet involved.', 0],
+  ['Smaller photos and videos', 'Shrink photos to 2048 px, 1280 px or a custom size, and phone videos to 720p or 480p, before they leave.', 1],
+  ['Resume and skip', 'A dropped transfer continues from where it stopped, and files the other device already has are skipped.', 1],
+  ['Every file checked', 'Each file is verified after it lands. A damaged copy is sent again on its own.', 0],
+  ['Installed apps', 'Share an app straight from your phone as an .apk, split apps included.', 1],
+  ['Send to everyone at once', 'Tick several phones and PCs and send the batch to all of them together.', 1],
+  ['Share by QR, iPhone too', 'Another phone scans a QR code to get BlitZ with no internet. An iPhone sends files to the PC through Safari.', 0]
+];
+document.getElementById('flist').innerHTML = features.map(f =>
+  '<div class="fi">'+tick('#0b7d83')+'<div><h3>'+esc(f[0])+(f[2]?'<span class="pt">Pro</span>':'')+'</h3><p>'+esc(f[1])+'</p></div></div>').join('');
+
+const free = [
+  ['Send and receive files, photos, documents and folders','Every direction: PC to phone, phone to PC, phone to phone'],
+  ['Wi-Fi, hotspot and Bluetooth','With PIN pairing and connect by IP address'],
+  ['Integrity check','Every file is verified after it arrives'],
+  ['Files sent at full original quality',''],
+  ['Share this app by QR','Another phone gets BlitZ with no internet'],
+  ['iPhone browser page','Receive files from an iPhone through Safari'],
+  ['Send to one device at a time',''],
+  ['No ads, ever','No daily limits, no size caps, no slowdowns']
+];
+const pro = [
+  ['Photo and video size reduction','Photos to Medium, Small or custom sizes; videos to 720p or 480p'],
+  ['Resume broken transfers','A dropped transfer continues where it stopped, and files already there are skipped'],
+  ['Send to several devices at once','The whole crew in one go'],
+  ['Send installed apps','As .apk, and .apks for split apps'],
+  ['Auto-receive from trusted devices','No prompt, plus an "always send this folder" shortcut'],
+  ['Transfer history','Search past transfers and re-send a batch in one tap'],
+  ['Look and feel','Extra themes and accent colours, and turn off the opening animation'],
+  ['PC extras','iPhone page in both directions, and drag and drop of whole drives or huge folders']
+];
+const li = c => x => '<li>'+tick(c)+'<span>'+esc(x[0])+(x[1]?'<span class="sm">'+esc(x[1])+'</span>':'')+'</span></li>';
+document.getElementById('freeL').innerHTML = free.map(li('#0b7d83')).join('');
+document.getElementById('proL').innerHTML = pro.map(li('#ffcc1f')).join('');
+
+const faqs = [
+  ['Does BlitZ need internet or mobile data?','No. Devices talk directly over a Wi-Fi hotspot, a shared Wi-Fi network or Bluetooth. Nothing goes through the cloud, and there are no accounts.'],
+  ['Which is faster, hotspot or Bluetooth?','The hotspot, by far. Bluetooth moves about 100 to 200 KB per second, so it is best for a few documents. Use the hotspot for photo batches and videos.'],
+  ['How does BlitZ work with an iPhone?','Join the iPhone to the PC\'s hotspot or the same Wi-Fi. On the PC, choose Connection, then Show iPhone QR codes, and scan the code for that network with the iPhone camera. Safari opens and logs in by itself, and the iPhone can send files to the PC. Sending from the PC to the iPhone is part of Pro.'],
+  ['What if the transfer stops halfway?','With Pro, send the same files again. Finished files are skipped, and the unfinished one continues from where it stopped. Unfinished pieces are kept for 24 hours. Both devices need BlitZ 3.3. On the free app, the batch starts again from the beginning.'],
+  ['Where do received files go?','On the PC, they go to your BlitZ\\Received folder. On Android, they go to Download/BlitZ. You can change either one with File, then Choose save folder.'],
+  ['Windows warns me when I open it. Is it safe?','BlitZ isn\'t code-signed yet, so SmartScreen shows a warning. Click More info, then Run anyway. When it asks to get through the firewall, allow it so phones can connect.'],
+  ['How does Pro work?','Pro is a one-time unlock in the same app, with no subscription, and you buy it once for each platform. On Android you buy it through Google Play. On Windows it comes as a licence key that works on one PC.'],
+  ['Does everyone need Pro?','No. One Pro device covers the transfer. If the sender has Pro, the Pro features work even when the receivers use the free app.']
+];
+document.getElementById('faqL').innerHTML = faqs.map(q =>
+  '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('');
+
+const versions = [
+  ['3.0','December 2026',['Native apps for Windows and Android','Hotspot and Bluetooth','Photo size reduction','Send to several devices']],
+  ['3.1','December 2026',['Send installed apps as .apk','Split apps go as .apks']],
+  ['3.2','December 2026',['Send whole folders with subfolders','Receiver keeps the same layout']],
+  ['3.3','Latest',['New name: BlitZ','Resume, skip and integrity check','Phone video reduction','Share the app by QR','Fixed iPhone page with QR codes']]
+];
+document.getElementById('tl').innerHTML = versions.map((v,i) =>
+  '<div class="v'+(i===versions.length-1?' now':'')+'"><b>'+v[0]+'</b><small>'+v[1]+'</small><ul>'+v[2].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+
+const setLink = (id, url) => { const a = document.getElementById(id); a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
+setLink('dlAndroid', CONFIG.androidUrl);
+setLink('dlWin', CONFIG.windowsUrl);
+if (CONFIG.proPrice) document.getElementById('proPrice').innerHTML = esc(CONFIG.proPrice)+' <small>once, per platform</small>';
+
+const cm = document.getElementById('cmail');
+if (CONFIG.contactEmail) {
+  const e = esc(CONFIG.contactEmail);
+  cm.innerHTML = '<div class="addr">'+e+'</div><a class="btn t" style="margin-top:14px" href="mailto:'+e+'?subject=BlitZ">Email us</a>';
+} else {
+  cm.innerHTML = '<div class="addr">Contact email coming soon</div>';
+}
+
+const wire = (btnId, dlgId, onOpen) => {
+  const d = document.getElementById(dlgId);
+  document.getElementById(btnId).addEventListener('click', () => {
+    if (onOpen && onOpen()) return;
+    if (d.showModal) d.showModal(); else location.hash = 'download';
+  });
+  d.querySelector('.close').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+};
+wire('buy', 'buyDlg', () => { if (CONFIG.buyUrl) { window.location.href = CONFIG.buyUrl; return true; } });
+wire('privBtn', 'privDlg');
+wire('termsBtn', 'termsDlg');
+document.getElementById('buyDl').addEventListener('click', () => document.getElementById('buyDlg').close());
+document.querySelectorAll('.betaL').forEach(a => a.href = CONFIG.betaUrl);
+document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
