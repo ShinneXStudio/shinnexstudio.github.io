@@ -342,7 +342,7 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><img src="assets/icon-256.png" alt=""><span class="word">Blit<svg><use href="#z"/></svg></span></a>
-    <div class="flinks"><a href="#download">Download</a><a href="#whats-new">What's new</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="betaL" href="beta.html">Join the beta</a><button type="button" id="privBtn">Privacy policy</button><button type="button" id="termsBtn">Terms</button></div>
+    <div class="flinks"><a href="#download">Download</a><a href="#whats-new">What's new</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="betaL" href="beta.html">Join the beta</a><a href="privacy.html">Privacy policy</a><button type="button" id="termsBtn">Terms</button></div>
     <span>BlitZ: Lightning Fast Sharing · by: ShinneXStudio · © <span id="yr">2026</span></span>
   </div>
 </footer>
@@ -436,7 +436,6 @@ const wire = (btnId, dlgId, onOpen) => {
   d.querySelector('.close').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
 };
-wire('privBtn', 'privDlg');
 wire('termsBtn', 'termsDlg');
 document.querySelectorAll('.betaL').forEach(a => a.href = CONFIG.betaUrl);
 document.getElementById('yr').textContent = new Date().getFullYear();
