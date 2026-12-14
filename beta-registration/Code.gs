@@ -14,18 +14,18 @@
  */
 
 // ---- Edit these ----
-const WINDOWS_URL = 'https://github.com/emiyashirou19871016/Blitz/raw/main/downloads/BlitZ-Setup-3.4.0-beta.exe';
-const ANDROID_APK_URL = 'https://github.com/emiyashirou19871016/Blitz/raw/main/downloads/BlitZ-3.4.0-beta.apk'; // for phones not using the Play test (needs a beta key)
+const WINDOWS_URL = 'https://shinnexstudio.github.io/downloads/BlitZ-Setup-3.4.0-beta.exe';
+const ANDROID_APK_URL = 'https://shinnexstudio.github.io/downloads/BlitZ-3.4.0-beta.apk'; // for phones not using the Play test (needs a beta key)
 const PLAY_URL = '';            // https://play.google.com/apps/testing/com.shinnexstudio.blitz once the closed test is live
 const GROUP_URL = '';           // Google Group the Play closed test uses, if any (testers join it before opening PLAY_URL)
 const FROM_NAME = 'ShinneXStudio';
 const NOTIFY_OWNER = true;      // email OWNER_EMAIL on every registration (all details) and when a platform fills up
 const OWNER_EMAIL = 'shinnexstudio@gmail.com';
-const BETA_PAGE = 'https://emiyashirou19871016.github.io/Blitz/beta.html';
+const BETA_PAGE = 'https://shinnexstudio.github.io/beta.html';
 const KEY_LIMIT = 100;          // beta keys per platform: 100 for Android and 100 for Windows
 const MAX_DEVICES = 3;          // beta keys per tester
 const RELEASE_ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.shinnexstudio.blitz'; // used by the release notice
-const RELEASE_WINDOWS_URL = 'https://emiyashirou19871016.github.io/Blitz/#download';
+const RELEASE_WINDOWS_URL = 'https://shinnexstudio.github.io/#download';
 // --------------------
 
 const SHEET = 'Testers', KEYS = 'Keys';
