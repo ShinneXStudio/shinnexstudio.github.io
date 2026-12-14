@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlitZ: Lightning Fast Sharing</title>
-<meta name="claude:search" content="Website for BlitZ, an offline file-sharing app for Android and Windows that sends photos, videos, documents, folders and apps over Wi-Fi hotspot or Bluetooth with no internet. It features the 30-second video ad, scenes from a ship's bridge and mess room, features, a Free versus Pro comparison, downloads, what's new, FAQ and contact. Teal, white and yellow with drawn cyan lightning, like a product landing page.">
+<meta name="claude:search" content="Website for BlitZ, an offline file-sharing app for Android and Windows that sends photos, videos, documents, folders and apps over Wi-Fi hotspot or Bluetooth with no internet. It features the 30-second video ad, scenes from a ship's bridge and mess room, features, downloads, what's new, FAQ and contact. Teal, white and yellow with drawn cyan lightning, like a product landing page.">
 <meta name="description" content="BlitZ: Lightning Fast Sharing. Send photos, videos, documents, folders and apps between phones and PCs over hotspot or Bluetooth. No internet needed. Free for Android and Windows.">
 <meta property="og:title" content="BlitZ: Lightning Fast Sharing">
 <meta property="og:description" content="Send photos, videos, folders and apps between phone and PC with no internet. Free for Android and Windows.">
@@ -123,24 +123,8 @@ nav .btn{min-height:44px;padding:8px 18px}
 .shot b{display:block;color:#fff;font:italic 700 24px "Barlow Condensed",sans-serif;margin-bottom:2px}
 @media(max-width:760px){.sgrid{grid-template-columns:minmax(0,1fr)}.shot.tall video{max-height:440px}}
 
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px;border:2px solid var(--teal);border-radius:6px;overflow:hidden}
-.plan{padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column}
-.plan.pro{background:var(--teal);color:#fff}
-.plan .amt{font:italic 800 56px/1 "Barlow Condensed",sans-serif;margin:12px 0 2px}
-.plan .amt small{font:500 17px Barlow,sans-serif;color:var(--mute)}
-.plan.pro .amt small,.plan.pro .incl,.plan.pro .sm{color:#d3f0f0}
-.plan .incl{color:var(--mute);font-size:15px}
-.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px;flex:1}
-.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:600}
-.plan li svg{width:18px;height:24px;margin-top:2px}
 .sm{display:block;color:var(--mute);font-size:15px;font-weight:400}
 .tag{display:inline-block;background:var(--yel);color:var(--ink);font:700 14px Barlow,sans-serif;padding:3px 10px;border-radius:3px;margin-left:10px;vertical-align:5px;font-style:normal}
-.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
-.perks div{border-top:4px solid var(--yel);padding-top:14px}
-.perks b{display:block;font:italic 700 23px/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}
-.perks span{color:var(--mute);font-size:16px}
-@media(max-width:800px){.plans,.perks{grid-template-columns:minmax(0,1fr)}}
 
 /* download */
 .dl{background:var(--teal);color:#fff;position:relative}
@@ -218,7 +202,6 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
     <ul>
       <li><a href="#story">Story</a></li>
       <li><a href="#features">Features</a></li>
-      <li><a href="#pricing">Free &amp; Pro</a></li>
       <li><a href="#whats-new">What's new</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -245,7 +228,7 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
       <p class="c">Send photos, videos, documents, whole folders and installed apps between your phone and PC, or phone to phone. It runs over the hotspot or Bluetooth, so you don't need signal, a cloud or an account.</p>
       <div class="cta">
         <a class="btn y" href="#download"><svg><use href="#dl"/></svg>Download free</a>
-        <a class="btn w" href="#pricing">Get BlitZ Pro</a>
+        <a class="btn w betaL" href="beta.html">Join the beta</a>
       </div>
     </div>
     <div id="ad">
@@ -298,36 +281,8 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
   <div class="wrap">
     <h2>See it in action</h2>
     <div class="sgrid">
-      <figure class="shot tall"><video autoplay muted loop playsinline preload="metadata" poster="assets/BlitZ-intro-3D.jpg" src="assets/BlitZ-intro-3D.mp4"></video><figcaption><b>The opening</b>A three-second 3D intro plays when BlitZ starts. Tap to skip it. With Pro you can turn it off.</figcaption></figure>
+      <figure class="shot tall"><video autoplay muted loop playsinline preload="metadata" poster="assets/BlitZ-intro-3D.jpg" src="assets/BlitZ-intro-3D.mp4"></video><figcaption><b>The opening</b>A three-second 3D intro plays when BlitZ starts. Tap to skip it.</figcaption></figure>
       <figure class="shot"><video autoplay muted loop playsinline preload="metadata" poster="assets/progress-sample-strike.jpg" src="assets/progress-sample-strike.mp4"></video><figcaption><b>Lightning progress</b>While files move, the progress bar is a chain of blue lightning with yellow crackles, in the light and dark themes. It turns into a steady cyan line when the batch is done.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="price band" id="pricing">
-  <div class="wrap">
-    <h2>Free to use. Pro when you want more.</h2>
-    <p class="lede">Everything you need to send files is free. Pro adds the time savers: smaller files, resuming broken transfers and sending to many devices at once. You pay once and keep it, with no subscription and no ads, and it works fully offline.</p>
-    <div class="plans">
-      <div class="plan">
-        <h3>BlitZ Free</h3>
-        <div class="amt">Free <small>forever</small></div>
-        <p class="incl">Everything you need to move files</p>
-        <ul id="freeL"></ul>
-        <a class="btn o" href="#download"><svg><use href="#dl"/></svg>Download free</a>
-      </div>
-      <div class="plan pro">
-        <h3>BlitZ Pro<span class="tag">One-time unlock</span></h3>
-        <div class="amt" id="proPrice">Pay once <small>per platform</small></div>
-        <p class="incl">Everything in Free, plus</p>
-        <ul id="proL"></ul>
-        <button class="btn y" id="buy" type="button">Buy BlitZ Pro</button>
-      </div>
-    </div>
-    <div class="perks">
-      <div><b>One Pro device covers the transfer</b><span>If the sender has Pro, the Pro features work even when the receivers use the free app. Buy it once for the ship, and the crew receives for free.</span></div>
-      <div><b>Pro works offline</b><span>On Android, Google Play remembers your purchase with no connection. On Windows, you enter a licence key for that PC once, and the PC checks it itself.</span></div>
-      <div><b>No ads, ever</b><span>Ads would need the internet, so BlitZ never shows them, on Free or Pro.</span></div>
     </div>
   </div>
 </section>
@@ -349,7 +304,7 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
       </div>
       <div class="d">
         <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><h3>iPhone</h3></div>
-        <p class="meta">There's nothing to install. On the PC, choose Connection, then Show iPhone QR codes, and scan the code with the iPhone camera. Safari opens and sends files to the PC. Pro adds sending from the PC to the iPhone.</p>
+        <p class="meta">There's nothing to install. On the PC, choose Connection, then Show iPhone QR codes, and scan the code with the iPhone camera. Safari opens and sends files to the PC.</p>
         <a class="btn w" href="#faq">How iPhone works</a>
       </div>
     </div>
@@ -375,7 +330,7 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
   <div class="wrap">
     <div>
       <h2>Get in touch</h2>
-      <p class="lede">Found a bug? Need licences for a crew's PCs, or have an idea for the next version? Send a message.</p>
+      <p class="lede">Found a bug? Have an idea for the next version? Send a message.</p>
     </div>
     <div>
       <div id="cmail"></div>
@@ -387,20 +342,11 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><img src="assets/icon-256.png" alt=""><span class="word">Blit<svg><use href="#z"/></svg></span></a>
-    <div class="flinks"><a href="#download">Download</a><a href="#pricing">Free &amp; Pro</a><a href="#whats-new">What's new</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="betaL" href="beta.html">Join the beta</a><button type="button" id="privBtn">Privacy policy</button><button type="button" id="termsBtn">Terms</button></div>
+    <div class="flinks"><a href="#download">Download</a><a href="#whats-new">What's new</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="betaL" href="beta.html">Join the beta</a><button type="button" id="privBtn">Privacy policy</button><button type="button" id="termsBtn">Terms</button></div>
     <span>BlitZ: Lightning Fast Sharing · by: ShinneXStudio · © <span id="yr">2026</span></span>
   </div>
 </footer>
 
-<dialog id="buyDlg" aria-labelledby="buyT">
-  <div class="mb">
-    <button class="close" type="button" aria-label="Close">×</button>
-    <h3 id="buyT">BlitZ Pro is almost here</h3>
-    <p>Pro will be a one-time unlock inside the app, paid once for each platform. On Android you'll buy it through Google Play. On Windows you'll get a licence key for your PC.</p>
-    <p>Until then, download the free app. Everything you send today keeps working, and Pro will switch on in the same app when it launches.</p>
-    <div class="row"><a class="btn t" href="#download" id="buyDl"><svg><use href="#dl"/></svg>Download free now</a></div>
-  </div>
-</dialog>
 
 <dialog id="privDlg" aria-labelledby="privT">
   <div class="mb">
@@ -409,7 +355,6 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
     <p>BlitZ works fully offline. Files go straight from one of your devices to another over your own hotspot, Wi-Fi or Bluetooth. They are never uploaded to a server.</p>
     <p>BlitZ has no accounts, no ads and no analytics, and it collects no personal data. Paired devices and settings are stored only on your device. You can clear them with Edit, then Forget paired devices.</p>
     <p>BlitZ asks for these permissions. It uses Nearby devices and Bluetooth to find and connect to devices, Photos and videos and storage to pick and save files, and Notifications to show transfer progress. It reads the list of installed apps only so you can choose an app to send.</p>
-    <p>If you buy Pro through Google Play, Google handles the purchase under its own privacy policy. This website collects no data either.</p>
   </div>
 </dialog>
 
@@ -417,7 +362,7 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
   <div class="mb">
     <button class="close" type="button" aria-label="Close">×</button>
     <h3 id="termsT">Terms of use</h3>
-    <p>You can use and share BlitZ Free at no cost, at home or at work. A BlitZ Pro licence unlocks Pro on the device it was bought for.</p>
+    <p>You can use and share BlitZ Free at no cost, at home or at work.</p>
     <p>Only send files you have the right to share. BlitZ is provided as is, so keep your own backup of anything important before you move it.</p>
   </div>
 </dialog>
@@ -428,8 +373,6 @@ dialog::backdrop{background:rgba(5,58,63,.7)}
 const CONFIG = {
   androidUrl: "https://drive.google.com/drive/folders/1MnUg39fK8Tr-SJt88F5vcPzsohbap8Av",
   windowsUrl: "https://drive.google.com/drive/folders/1MnUg39fK8Tr-SJt88F5vcPzsohbap8Av",
-  buyUrl: "",        /* checkout page. Empty = show the "coming soon" box */
-  proPrice: "",      /* e.g. "$4.99". Empty = "Pay once" */
   contactEmail: "",  /* public support address. Empty = "coming soon" */
   betaUrl: "beta.html"
 };
@@ -449,41 +392,16 @@ const features = [
   ['Share by QR, iPhone too', 'Another phone scans a QR code to get BlitZ with no internet. An iPhone sends files to the PC through Safari.', 0]
 ];
 document.getElementById('flist').innerHTML = features.map(f =>
-  '<div class="fi">'+tick('#0b7d83')+'<div><h3>'+esc(f[0])+(f[2]?'<span class="pt">Pro</span>':'')+'</h3><p>'+esc(f[1])+'</p></div></div>').join('');
+  '<div class="fi">'+tick('#0b7d83')+'<div><h3>'+esc(f[0])+''+'</h3><p>'+esc(f[1])+'</p></div></div>').join('');
 
-const free = [
-  ['Send and receive files, photos, documents and folders','Every direction: PC to phone, phone to PC, phone to phone'],
-  ['Wi-Fi, hotspot and Bluetooth','With PIN pairing and connect by IP address'],
-  ['Integrity check','Every file is verified after it arrives'],
-  ['Files sent at full original quality',''],
-  ['Share this app by QR','Another phone gets BlitZ with no internet'],
-  ['iPhone browser page','Receive files from an iPhone through Safari'],
-  ['Send to one device at a time',''],
-  ['No ads, ever','No daily limits, no size caps, no slowdowns']
-];
-const pro = [
-  ['Photo and video size reduction','Photos to Medium, Small or custom sizes; videos to 720p or 480p'],
-  ['Resume broken transfers','A dropped transfer continues where it stopped, and files already there are skipped'],
-  ['Send to several devices at once','The whole crew in one go'],
-  ['Send installed apps','As .apk, and .apks for split apps'],
-  ['Auto-receive from trusted devices','No prompt, plus an "always send this folder" shortcut'],
-  ['Transfer history','Search past transfers and re-send a batch in one tap'],
-  ['Look and feel','Extra themes and accent colours, and turn off the opening animation'],
-  ['PC extras','iPhone page in both directions, and drag and drop of whole drives or huge folders']
-];
-const li = c => x => '<li>'+tick(c)+'<span>'+esc(x[0])+(x[1]?'<span class="sm">'+esc(x[1])+'</span>':'')+'</span></li>';
-document.getElementById('freeL').innerHTML = free.map(li('#0b7d83')).join('');
-document.getElementById('proL').innerHTML = pro.map(li('#ffcc1f')).join('');
 
 const faqs = [
   ['Does BlitZ need internet or mobile data?','No. Devices talk directly over a Wi-Fi hotspot, a shared Wi-Fi network or Bluetooth. Nothing goes through the cloud, and there are no accounts.'],
   ['Which is faster, hotspot or Bluetooth?','The hotspot, by far. Bluetooth moves about 100 to 200 KB per second, so it is best for a few documents. Use the hotspot for photo batches and videos.'],
-  ['How does BlitZ work with an iPhone?','Join the iPhone to the PC\'s hotspot or the same Wi-Fi. On the PC, choose Connection, then Show iPhone QR codes, and scan the code for that network with the iPhone camera. Safari opens and logs in by itself, and the iPhone can send files to the PC. Sending from the PC to the iPhone is part of Pro.'],
-  ['What if the transfer stops halfway?','With Pro, send the same files again. Finished files are skipped, and the unfinished one continues from where it stopped. Unfinished pieces are kept for 24 hours. Both devices need BlitZ 3.3. On the free app, the batch starts again from the beginning.'],
+  ['How does BlitZ work with an iPhone?','Join the iPhone to the PC\'s hotspot or the same Wi-Fi. On the PC, choose Connection, then Show iPhone QR codes, and scan the code for that network with the iPhone camera. Safari opens and logs in by itself, and the iPhone can send files to the PC.'],
+  ['What if the transfer stops halfway?','Send the same files again. Finished files are skipped, and the unfinished one continues from where it stopped. Unfinished pieces are kept for 24 hours. Both devices need BlitZ 3.3 or newer.'],
   ['Where do received files go?','On the PC, they go to your BlitZ\\Received folder. On Android, they go to Download/BlitZ. You can change either one with File, then Choose save folder.'],
   ['Windows warns me when I open it. Is it safe?','BlitZ isn\'t code-signed yet, so SmartScreen shows a warning. Click More info, then Run anyway. When it asks to get through the firewall, allow it so phones can connect.'],
-  ['How does Pro work?','Pro is a one-time unlock in the same app, with no subscription, and you buy it once for each platform. On Android you buy it through Google Play. On Windows it comes as a licence key that works on one PC.'],
-  ['Does everyone need Pro?','No. One Pro device covers the transfer. If the sender has Pro, the Pro features work even when the receivers use the free app.']
 ];
 document.getElementById('faqL').innerHTML = faqs.map(q =>
   '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('');
@@ -500,7 +418,6 @@ document.getElementById('tl').innerHTML = versions.map((v,i) =>
 const setLink = (id, url) => { const a = document.getElementById(id); a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
 setLink('dlAndroid', CONFIG.androidUrl);
 setLink('dlWin', CONFIG.windowsUrl);
-if (CONFIG.proPrice) document.getElementById('proPrice').innerHTML = esc(CONFIG.proPrice)+' <small>once, per platform</small>';
 
 const cm = document.getElementById('cmail');
 if (CONFIG.contactEmail) {
@@ -519,10 +436,8 @@ const wire = (btnId, dlgId, onOpen) => {
   d.querySelector('.close').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
 };
-wire('buy', 'buyDlg', () => { if (CONFIG.buyUrl) { window.location.href = CONFIG.buyUrl; return true; } });
 wire('privBtn', 'privDlg');
 wire('termsBtn', 'termsDlg');
-document.getElementById('buyDl').addEventListener('click', () => document.getElementById('buyDlg').close());
 document.querySelectorAll('.betaL').forEach(a => a.href = CONFIG.betaUrl);
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
